@@ -28,7 +28,7 @@ Reviewed by three subagents (Claude Opus 5.5 x2, GPT-5.6 Sol); their corrections
 | A1 | Repo public, clones over https, no credentials | PRIVATE | Make public after A-privacy items below. |
 | A2 | R1: every path in `app.json` is committed | OK (`ui/dist/index.mjs`, `memsync_backend/entry.py`) | Keep. `ui/dist/index.mjs` is hand-written source, not a build output. |
 | A3 | R2: `permissions` is an object, `ui.entry` is `.mjs` | OK | Keep. |
-| A4 | A tag that equals `app.json` version | no tags | Tag `v0.4.2` after this merges (open). |
+| A4 | A tag that equals `app.json` version | no tags | Tag `v0.4.3` after this merges (open). |
 
 ## B. Advisory in the readiness lane, fix anyway
 
@@ -76,7 +76,7 @@ macOS and Linux. Needs a trust grant." (Trim to 300 chars.)
 
 ## F. Submission steps (owner does the PR)
 
-1. Finish A, B, C, D. Merge to `main`. Tag `v0.4.2`. Wait for the release workflow to pass.
+1. Finish A, B, C, D. Merge to `main`. Tag `v0.4.3`. Wait for the release workflow to pass.
 2. Make the repo public.
 3. Fork `kirodotdev/KiroCrewApps`. `pip install -r tools/requirements.txt pytest`.
 4. Add the entry (tag as `ref`), `categories`, `author`, `note`.
