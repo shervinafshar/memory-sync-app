@@ -1,0 +1,7 @@
+{
+  "name": "memory-sync-ui-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --import ./register.mjs --test --test-force-exit ui.test.mjs" },
+  "devDependencies": { "jsdom": "^26.0.0", "react": "^19.0.0", "react-dom": "^19.0.0" }
+}

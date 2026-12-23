@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Spec Builder UI state, not part of the spec
+.kiro/specs/*/.spec-state.json
+
+# Install-time and machine-local state
+data/
+.app_secret
+installed.json
+app-crons.json

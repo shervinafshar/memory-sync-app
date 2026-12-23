@@ -1,0 +1,32 @@
+name: soak
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  soak:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Full-size soak run
+        run: python -m tests.bench.soak | tee soak.json
+        env:
+          SOAK_FACTS: "20000"
+          SOAK_EPISODES: "20000"
+          SOAK_MD_FILES: "300"
+          SOAK_DOC_MB: "8"
+          SOAK_MAX_RSS_MB: "1024"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soak-numbers
+          path: soak.json

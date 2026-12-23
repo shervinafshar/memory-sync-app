@@ -1,0 +1,101 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: aiohttp for the route tests (Kiro Crew's gateway provides it at run time)
+        run: pip install aiohttp
+      - name: Tests
+        run: python run_tests.py
+      - name: Page module parses
+        run: node --check ui/dist/index.mjs
+
+  # Runs tests/test_kiro_link_contract.py against real Kiro Crew releases, so a release
+  # that moves an internal name the plugin uses fails here and names it. The installer is
+  # Kiro Crew's own (it verifies a signed wheel); the "kirocrew" project on PyPI is not it.
+  contract:
+    name: contract (${{ matrix.name }})
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.advisory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: minimum
+            args: --version 0.16.1
+            advisory: false
+          - name: stable
+            args: --channel stable
+            advisory: false
+          - name: nightly
+            args: --channel nightly
+            advisory: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Kiro Crew
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/kirocrew-install.sh" https://download.crew.kiro.dev/cli.sh
+          sh "$RUNNER_TEMP/kirocrew-install.sh" --no-kas ${{ matrix.args }}
+      - name: Contract test and unit tests
+        run: |
+          pkg="$(find / -type d -name kiro_crew -path '*site-packages*' -not -path '/proc/*' -print -quit 2>/dev/null || true)"
+          test -n "$pkg" || { echo "Kiro Crew package not found after install"; exit 1; }
+          echo "Testing $pkg"
+          KIROCREW_PACKAGE="$pkg" python run_tests.py
+
+  ui:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Install jsdom and React
+        run: npm ci
+        working-directory: tests/ui
+      - name: UI tests (setup, roles, sync, conflicts, deletes, held, errors)
+        run: npm test
+        working-directory: tests/ui
+
+  soak-smoke:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Small soak run
+        run: python -m tests.bench.soak
+        env:
+          SOAK_FACTS: "500"
+          SOAK_EPISODES: "500"
+          SOAK_MD_FILES: "20"
+          SOAK_DOC_MB: "1"
+          SOAK_MAX_RSS_MB: "256"

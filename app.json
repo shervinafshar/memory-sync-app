@@ -1,0 +1,55 @@
+{
+  "name": "memory-sync",
+  "version": "0.4.2",
+  "displayName": "Memory Sync",
+  "description": "Keep memory (facts, lessons, episodes, memory files and the Knowledge Library) in sync between your Kiro Crew instances over their Remote Crew links. Conflicts and deletes wait for your choice.",
+  "author": "shervinafshar",
+  "license": "Apache-2.0",
+  "minKiroCrewVersion": "0.16.1",
+  "maxKiroCrewVersion": "0.16",
+  "tags": [
+    "memory",
+    "sync",
+    "remote-crew"
+  ],
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  },
+  "permissions": {
+    "api": [
+      "/api/apps/memory-sync",
+      "/api/apps/memory-sync/*"
+    ],
+    "storage": true
+  },
+  "notifications": {
+    "channels": [
+      {
+        "id": "attention",
+        "name": "Sync needs attention",
+        "defaultPriority": "default"
+      }
+    ]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "memsync_backend.entry:register_routes",
+      "on_startup": "memsync_backend.entry:on_startup",
+      "on_shutdown": "memsync_backend.entry:on_shutdown"
+    }
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/memory-sync",
+        "label": "Memory Sync"
+      }
+    ]
+  },
+  "iconPath": "assets/icon.png",
+  "heroImage": "assets/hero.png"
+}

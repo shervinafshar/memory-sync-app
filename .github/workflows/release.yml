@@ -1,0 +1,36 @@
+name: release
+
+# Push a tag such as v0.5.0 to publish a release. The tag must match "version" in app.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'namespace-profile-shervinafshar' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tag matches app.json
+        run: |
+          want="v$(python3 -c 'import json; print(json.load(open("app.json"))["version"])')"
+          if [ "$want" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match app.json ($want)" >&2
+            exit 1
+          fi
+      - name: aiohttp for the route tests
+        run: pip install aiohttp
+      - name: Tests
+        run: python run_tests.py
+      - name: Page module parses
+        run: node --check ui/dist/index.mjs
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Memory Sync $GITHUB_REF_NAME"
