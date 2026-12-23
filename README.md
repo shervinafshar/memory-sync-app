@@ -4,6 +4,31 @@ Memory Sync keeps the memory of your Kiro Crew instances the same. It runs insid
 gateway and talks to other instances only over the Remote Crew links you already set up.
 It adds no keys, no ports and no background service.
 
+## What you see
+
+The page lists each Remote you sync to, what needs your choice, and what each sync did.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/overview-light.png">
+  <img src="docs/media/overview-dark.png" alt="The Memory Sync page: one Remote called home-server, two conflicts to decide, and an activity list of the last two syncs.">
+</picture>
+
+**A fact changed on both machines.** Red words are only in this machine's version, green words
+only in the Remote's. Pick Keep mine, Keep the Remote's, Keep both, or Skip.
+
+![Two conflicts, each with a word-by-word difference and four buttons.](docs/media/conflicts.png)
+
+**A delete waits for you.** Memory Sync never deletes on its own.
+
+![The Deletes tab with one fact waiting to be deleted on the other machine.](docs/media/deletes.png)
+
+**An item Kiro Crew keeps deleted.** Restore it, keep it deleted, or delete it everywhere.
+
+![The Held back tab with one lesson and three buttons.](docs/media/held.png)
+
+_These pictures show the page with made-up data, rendered in a browser outside a live gateway.
+Names, items and times are examples._
+
 ## What it syncs
 
 | Type | Where it lives |
