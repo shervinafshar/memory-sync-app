@@ -1,6 +1,6 @@
 """memory-sync: sync Kiro Crew memory between instances."""
 
-__version__ = "0.4.3"  # keep equal to app.json "version"; tests/test_version.py checks
+__version__ = "0.4.4"  # keep equal to app.json "version"; tests/test_version.py checks
 
 # The wire protocol between a hub and a spoke. The policy (also in README.md, "Versions"):
 #

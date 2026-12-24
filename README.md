@@ -45,7 +45,7 @@ or private `member-*` stores.
 
 ## Install
 
-You need Kiro Crew 0.16.1 or later on every instance, and the instance that runs your
+You need Kiro Crew 0.16.1 or later (tested up to 0.17.x) on every instance, and the instance that runs your
 dashboard (the hub) must list the others under **Settings → Remote Crew**.
 
 Once Memory Sync is listed in the Kiro Crew App Store, open **Apps → Discover**, find
@@ -230,7 +230,7 @@ release moves one the plugin uses. Point it at another version with
 
 CI runs the suite against Kiro Crew's minimum supported version, the stable channel and
 (advisory only) nightly, every pull request and daily. `app.json` holds the bounds:
-`minKiroCrewVersion`, and `maxKiroCrewVersion` as a prefix (`0.16` allows every `0.16.x`).
+`minKiroCrewVersion`, and `maxKiroCrewVersion` as a prefix (`0.17` allows every `0.17.x`).
 Outside them, the plugin's routes answer 503 `kiro_crew_version` with a message saying
 whether to upgrade Kiro Crew or update the plugin. Raise `maxKiroCrewVersion` once CI
 passes on the newer release.

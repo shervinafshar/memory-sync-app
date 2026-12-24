@@ -3,7 +3,7 @@
 The plugin uses Kiro Crew internals that no public SDK covers (see
 tests/test_kiro_link_contract.py). ``minKiroCrewVersion`` is the oldest release it was
 written for. ``maxKiroCrewVersion`` is the newest release line CI has passed against, as
-a prefix: ``0.16`` allows every ``0.16.x``. Outside the bounds the plugin refuses to
+a prefix: ``0.17`` allows every ``0.17.x``. Outside the bounds the plugin refuses to
 start and says which way to move.
 """
 

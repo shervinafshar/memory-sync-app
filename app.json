@@ -1,12 +1,12 @@
 {
   "name": "memory-sync",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "displayName": "Memory Sync",
   "description": "Keep memory (facts, lessons, episodes, memory files and the Knowledge Library) in sync between your Kiro Crew instances over their Remote Crew links. Conflicts and deletes wait for your choice.",
   "author": "shervinafshar",
   "license": "Apache-2.0",
   "minKiroCrewVersion": "0.16.1",
-  "maxKiroCrewVersion": "0.16",
+  "maxKiroCrewVersion": "0.17",
   "tags": [
     "memory",
     "sync",
