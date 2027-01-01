@@ -33,7 +33,7 @@ NAMES = [
     ("dashboard/handlers_instances_gate.py", 'getattr(state, "instances_registry"', "state.instances_registry"),
     ("dashboard/handlers_instances_peer.py", 'getattr(state, "instances_manager"', "state.instances_manager"),
     ("apps/session_check_sdk.py", 'http_app.get("state")', 'ctx.http_app["state"]'),
-    ("dashboard/handlers/source_providers.py", "def is_owner_dashboard_request(", "is_owner_dashboard_request"),
+    ("dashboard/handlers/source_providers.py", "is_owner_dashboard_request", "is_owner_dashboard_request (defined there up to 0.17, re-exported from owner_identity.py since 0.18)"),
     ("dashboard/handlers/_shared_memory_stores.py", "async def vector_memory_for_store(", "vector_memory_for_store"),
     ("vector_memory.py", "    def delete_semantic(", "VectorMemoryStore.delete_semantic"),
     ("vector_memory.py", "expect_value_json: str | None = None", "delete_semantic(expect_value_json=)"),
